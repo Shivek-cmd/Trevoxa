@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Continue to Secure Signup</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Font similar to your app -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    let redirected = false;
+    function handleRedirect() {
+       if (redirected) return;
+      redirected = true;
+      var target = "https://riseon.happypeopleai.com/signup";
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
+
+      var isMetaBrowser = /FBAN|FBAV|Instagram/i.test(ua);
+      var isAndroid = /Android/i.test(ua);
+      var isiOS = /iPhone|iPad|iPod/i.test(ua);
+
+      if (isMetaBrowser && isAndroid) {
+        document.getElementById("status").innerText = "Opening secure signup in your browser…";
+        window.location.href = "intent://" + target.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+        setTimeout(function() {
+        window.location.href = target;
+      }, 2200);
+      }
+      else if (isMetaBrowser && isiOS) {
+        document.getElementById("content").innerHTML = `
+          <h2 class="title">Open in Your Browser for Faster Signup</h2>
+          <p class="desc">
+            For the smoothest experience with Google or LinkedIn login,
+            please open this page in Safari.
+          </p>
+          <ol class="steps">
+            <li>Tap the <b>•••</b> in the top corner</li>
+            <li>Select <b>"Open in Browser"</b></li>
+          </ol>
+          <a href="${target}" class="primary-btn">
+            I’ve opened in browser — Continue
+          </a>
+        `;
+      }
+      else {
+        window.location.href = target;
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #FBF9F8;
+      color: #2C3E50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 32px 24px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .desc {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .steps {
+      text-align: left;
+      margin: 0 auto 20px;
+      padding-left: 20px;
+      font-size: 14px;
+      color: #2C3E50;
+    }
+
+    .primary-btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #2C3E50;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+
+    .primary-btn:hover {
+      opacity: 0.9;
+    }
+
+    .fallback {
+      font-size: 14px;
+      margin-top: 12px;
+      color: #777;
+    }
+
+    a {
+      color: #2C3E50;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body onload="handleRedirect()">
+  <div class="card" id="content">
+    <h2 class="title" id="status">Preparing secure signup…</h2>
+    <p class="fallback">
+      If nothing happens, <a href="https://riseon.happypeopleai.com/signup" rel="noopener">tap here to continue</a>.
+    </p>
+  </div>
+</body>
+</html>

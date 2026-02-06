@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trevoxa Wealth </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           CSS VARIABLES (ROOT)
+           ======================================== */
+        :root {
+            /* Primary Brand Colors */
+            --brand-900: #091442;
+            --brand-800: #11151C;
+            
+            /* Accent Colors */
+            --accent-600: #19BED2;
+            --accent-700: #158FA0;
+            --accent-400: #5DD5E8;
+            
+            /* Background Colors */
+            --surface: #FFFFFF;
+            --bg-100: #F5F7FA;
+            --bg-200: #EEF2F6;
+            
+            /* Text Colors */
+            --text-900: #11151C;
+            --text-600: #3B3F40;
+            --text-500: #64748B;
+            --text-dark-primary: #CBD5E1;
+            --text-dark-secondary: #94A3B8;
+            
+            /* Border Colors */
+            --border-light: #E2E8F0;
+            
+            /* Font Family */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            
+            /* Spacing */
+            --header-height: 64px;
+            --container-max-width: 1280px;
+            --container-padding: 24px;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ========================================
+           RESET & BASE STYLES
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========================================
+           HEADER STYLES
+           ======================================== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--header-height);
+        }
+
+        /* ========================================
+           LOGO STYLES
+           ======================================== */
+        .logo-button {
+            display: flex;
+            align-items: center;
+            padding: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .logo-image {
+           height: 32px;
+        max-width: 180px;     
+        width: auto;
+        object-fit: contain;  
+        }
+
+        @media (min-width: 768px) {
+            .logo-image {
+                height: 40px;
+            }
+        }
+
+        /* ========================================
+           DESKTOP NAVIGATION
+           ======================================== */
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+            }
+        }
+      
+
+        /* ========================================
+           NAVIGATION LINKS
+           ======================================== */
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 15px;
+            line-height: 1;
+            font-weight: 500;
+            color: var(--text-600);
+            transition: color var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-600);
+        }
+
+        .chevron-icon {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+        }
+      
+ /* ========================================
+   LANGUAGE TOGGLE (DESKTOP)
+   ======================================== */
+.lang-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 32px;
+    width: 72px;
+    border-radius: 999px;
+    background-color: var(--bg-100);
+    border: 1px solid var(--border-light);
+    padding: 2px;
+}
+
+.lang-option {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-500);
+    z-index: 2;
+    transition: color var(--transition-fast);
+}
+
+.lang-option.active {
+    color: var(--surface);
+}
+
+.lang-indicator {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    height: calc(100% - 4px);
+    background-color: var(--accent-600);
+    border-radius: 999px;
+    transition: transform var(--transition-normal);
+    z-index: 1;
+}
+
+/* When FR is active */
+.lang-toggle[data-lang="fr"] .lang-indicator {
+    transform: translateX(100%);
+}
+/* ========================================
+   LANGUAGE TOGGLE (MOBILE)
+   ======================================== */
+.mobile-lang-toggle {
+    position: relative;
+    display: flex;
+    height: 40px;
+    margin: 12px 16px;
+    border-radius: 999px;
+    background-color: var(--bg-100);
+    border: 1px solid var(--border-light);
+    padding: 2px;
+}
+
+.mobile-lang-toggle .lang-option {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-600);
+    z-index: 2;
+}
+
+.mobile-lang-toggle .lang-option.active {
+    color: var(--surface);
+}
+
+.mobile-lang-toggle .lang-indicator {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    height: calc(100% - 4px);
+    background-color: var(--accent-600);
+    border-radius: 999px;
+    transition: transform var(--transition-normal);
+    z-index: 1;
+}
+
+.mobile-lang-toggle[data-lang="fr"] .lang-indicator {
+    transform: translateX(100%);
+}
+
+
+
+        /* ========================================
+           DROPDOWN STYLES
+           ======================================== */
+        .nav-dropdown {
+            position: relative;
+        }
+
+          .nav-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .nav-dropdown:hover .chevron-icon {
+            transform: rotate(180deg);
+        }
+      .nav-dropdown::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: transparent;
+}
+
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+             top: calc(100% + 10px);
+            left: 0;
+            padding-top: 8px;
+        }
+
+        .dropdown-menu > div,
+        .dropdown-menu {
+            background-color: var(--surface);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            padding: 8px 0;
+            min-width: 280px;
+        }
+
+        .dropdown-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 16px;
+            transition: background-color var(--transition-fast);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--bg-100);
+        }
+
+        .dropdown-item-title {
+            font-size: 14px;
+            line-height: 1;
+            font-weight: 400;
+            color: var(--text-900);
+            margin-bottom: 2px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            line-height: 1.5;
+            font-weight: 400;
+            color: var(--text-500);
+        }
+
+        /* ========================================
+           CTA BUTTON STYLES
+           ======================================== */
+           /* ========================================
+   NAV UTILITY AREA
+   ======================================== */
+.nav-utility {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 8px;
+}
+
+        .cta-button {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: var(--accent-600);
+            color: var(--surface);
+            font-size: 14px;
+            line-height: 1;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-700);
+        }
+
+        /* ========================================
+           MOBILE MENU TOGGLE
+           ======================================== */
+        .mobile-menu-toggle {
+            display: flex;
+            padding: 8px;
+            color: var(--text-600);
+            position: relative;
+            z-index: 50;
+            transition: color var(--transition-fast);
+        }
+
+        .mobile-menu-toggle:hover {
+            color: var(--accent-600);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-toggle {
+                display: none;
+            }
+        }
+
+        .menu-icon,
+        .close-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ========================================
+           MOBILE MENU STYLES
+           ======================================== */
+        .mobile-menu {
+            padding: 16px 0;
+            border-top: 1px solid var(--border-light);
+            background-color: var(--surface);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+
+        .mobile-menu-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-section {
+            padding: 8px 0;
+        }
+
+        .mobile-section-title {
+            padding: 0 16px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .mobile-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 16px;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--text-600);
+            transition: all var(--transition-fast);
+        }
+
+        .mobile-link:hover {
+            color: var(--accent-600);
+            background-color: var(--bg-100);
+        }
+
+        .mobile-cta-container {
+            padding: 16px 16px 0;
+        }
+
+        .mobile-cta-button {
+            display: block;
+            width: 100%;
+            padding: 12px 24px;
+            background-color: var(--accent-600);
+            color: var(--surface);
+            font-size: 14px;
+            line-height: 1;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+
+        .mobile-cta-button:hover {
+            background-color: var(--accent-700);
+        }
+
+        /* ========================================
+           ANIMATIONS
+           ======================================== */
+        .dropdown-menu,
+        .mobile-menu {
+            animation: fadeIn var(--transition-fast);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo -->
+      <a href="/" class="logo-button">
+        <img src="https://storage.googleapis.com/msgsndr/YmPKQnGBJSz7SjsE7OUc/media/69844ab50708e43270c87293.webp"
+             alt="Trevoxa Wealth"
+             class="logo-image">
+      </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <!-- Services Dropdown -->
+                    <div class="nav-dropdown" id="servicesDropdown">
+                        <button class="nav-link">
+                            <span>Service Lanes</span>
+                            <svg class="chevron-icon" id="servicesChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="dropdown-menu" id="servicesMenu">
+                            <a href="/lane/insurance" class="dropdown-item">
+                                <div class="dropdown-item-title">Insurance</div>
+                                <div class="dropdown-item-desc">Life, disability, and critical illness protection</div>
+                            </a>
+                            <a href="/lane/investments-strategy" class="dropdown-item">
+                                <div class="dropdown-item-title">Investments & Strategy</div>
+                                <div class="dropdown-item-desc">Portfolio and wealth coordination</div>
+                            </a>
+                            <a href="/lane/estate-coordination" class="dropdown-item">
+                                <div class="dropdown-item-title">Estate Coordination</div>
+                                <div class="dropdown-item-desc">Wills, trusts, and powers of attorney</div>
+                            </a>
+                            <a href="/lane/automation" class="dropdown-item">
+                                <div class="dropdown-item-title">Automation</div>
+                                <div class="dropdown-item-desc">Systems and financial coordination</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- About Dropdown -->
+                    <div class="nav-dropdown" id="aboutDropdown">
+                        <button class="nav-link">
+                            <span>About</span>
+                            <svg class="chevron-icon" id="aboutChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="dropdown-menu" id="aboutMenu">
+                            <a href="/about-us" class="dropdown-item">
+                                <div class="dropdown-item-title">Our Story</div>
+                                <div class="dropdown-item-desc">Mission, values, and team</div>
+                            </a>
+                            <a href="/trust-transparency" class="dropdown-item">
+                                <div class="dropdown-item-title">Trust & Transparency</div>
+                                <div class="dropdown-item-desc">How we protect your interests</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Direct Links -->
+                    <a href="/events" class="nav-link">Events</a>
+                    <a href="/blog" class="nav-link">Blog</a>
+                    <a href="/contact-us" class="nav-link">Contact</a>
+                   
+
+
+                    <!-- Get Started CTA -->
+                    <div class="nav-utility">
+                    <div class="lang-toggle" data-lang="en">
+                        <button class="lang-option active" data-lang="en">EN</button>
+                        <button class="lang-option" data-lang="fr">FR</button>
+                        <span class="lang-indicator"></span>
+                    </div>
+
+                    <a href="/intake" class="cta-button">Get Started</a>
+                </div>
+
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <svg class="menu-icon" id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg class="close-icon hidden" id="closeIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu hidden" id="mobileMenu">
+                <div class="mobile-menu-content">
+                   <div class="mobile-lang-toggle" data-lang="en">
+                        <button class="lang-option active" data-lang="en">English</button>
+                        <button class="lang-option" data-lang="fr">Français</button>
+                        <span class="lang-indicator"></span>
+                    </div>
+
+                    <!-- Services Section -->
+                    <div class="mobile-section">
+                        <p class="mobile-section-title">SERVICES</p>
+                        <a href="/lane/insurance" class="mobile-link">Insurance</a>
+                        <a href="/lane/investments-strategy" class="mobile-link">Investments & Strategy</a>
+                        <a href="/lane/estate-coordination" class="mobile-link">Estate Coordination</a>
+                        <a href="/lane/automation" class="mobile-link">Automation</a>
+                    </div>
+
+                    <!-- About Section -->
+                    <div class="mobile-section">
+                        <p class="mobile-section-title">ABOUT</p>
+                        <a href="/about-us" class="mobile-link">Our Story</a>
+                        <a href="/trust-transparency" class="mobile-link">Trust & Transparency</a>
+                    </div>
+
+                    <!-- Direct Links -->
+                    <a href="/events" class="mobile-link">Events</a>
+                    <a href="/blog" class="mobile-link">Blog</a>
+                    <a href="/contact-us" class="mobile-link">Contact</a>
+
+                    <!-- Mobile CTA -->
+                    <div class="mobile-cta-container">
+                        <a href="/intake" class="mobile-cta-button">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        // ========================================
+        // MOBILE MENU TOGGLE FUNCTIONALITY
+        // ========================================
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        let mobileMenuOpen = false;
+
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenuOpen = !mobileMenuOpen;
+
+            if (mobileMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // ========================================
+        // DESKTOP DROPDOWN FUNCTIONALITY
+        // ========================================
+        const servicesDropdown = document.getElementById('servicesDropdown');
+        const servicesMenu = document.getElementById('servicesMenu');
+        const servicesChevron = document.getElementById('servicesChevron');
+
+        const aboutDropdown = document.getElementById('aboutDropdown');
+        const aboutMenu = document.getElementById('aboutMenu');
+        const aboutChevron = document.getElementById('aboutChevron');
+
+        // Services dropdown hover
+        servicesDropdown.addEventListener('mouseenter', function() {
+            servicesMenu.style.display = 'block';
+            servicesChevron.style.transform = 'rotate(180deg)';
+        });
+
+        servicesDropdown.addEventListener('mouseleave', function() {
+            servicesMenu.style.display = 'none';
+            servicesChevron.style.transform = 'rotate(0deg)';
+        });
+
+        // About dropdown hover
+        aboutDropdown.addEventListener('mouseenter', function() {
+            aboutMenu.style.display = 'block';
+            aboutChevron.style.transform = 'rotate(180deg)';
+        });
+
+        aboutDropdown.addEventListener('mouseleave', function() {
+            aboutMenu.style.display = 'none';
+            aboutChevron.style.transform = 'rotate(0deg)';
+        });
+
+        // ========================================
+        // CLOSE MOBILE MENU ON WINDOW RESIZE
+        // ========================================
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 768 && mobileMenuOpen) {
+                mobileMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // ========================================
+        // CLOSE DROPDOWNS ON OUTSIDE CLICK
+        // ========================================
+        document.addEventListener('click', function(event) {
+            const isServicesDropdown = servicesDropdown.contains(event.target);
+            const isAboutDropdown = aboutDropdown.contains(event.target);
+
+            if (!isServicesDropdown) {
+                servicesMenu.style.display = 'none';
+                servicesChevron.style.transform = 'rotate(0deg)';
+            }
+
+            if (!isAboutDropdown) {
+                aboutMenu.style.display = 'none';
+                aboutChevron.style.transform = 'rotate(0deg)';
+            }
+        });
+
+        // ========================================
+        // LANGUAGE SWITCHER FUNCTIONALITY
+        document.querySelectorAll('.lang-toggle, .mobile-lang-toggle').forEach(toggle => {
+            const buttons = toggle.querySelectorAll('.lang-option');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.dataset.lang;
+
+                    // Update toggle state
+                    toggle.dataset.lang = lang;
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Route-based language switch
+                    if (lang === 'fr') {
+                        window.location.href = '/fr';
+                    } else {
+                        window.location.href = '/';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

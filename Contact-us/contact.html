@@ -1,0 +1,136 @@
+    <!-- ========================================
+         HERO SECTION
+         ======================================== -->
+    <section class="contact-hero">
+        <div class="contact-hero-container">
+            <h1 class="contact-hero-title">Contact Us</h1>
+            <p class="contact-hero-text">Have questions? We're here to help. Reach out anytime.</p>
+        </div>
+    </section>
+
+    <!-- ========================================
+         CONTACT SECTION
+         ======================================== -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <div class="contact-grid">
+                <!-- Left Column: Contact Info -->
+                <div class="contact-info">
+                    <h2 class="contact-info-title">Get in Touch</h2>
+                    <p class="contact-info-text">Whether you want to book an intro call, ask a question, or learn more about our services, we're ready to listen.</p>
+
+                    <div class="contact-cards">
+                        <!-- Email Card -->
+                        <div class="contact-card">
+                            <div class="contact-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contact-card-content">
+                                <h4 class="contact-card-title">Email</h4>
+                                <a href="mailto:hello@trevoxawealth.com" class="contact-card-link">hello@trevoxawealth.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Phone Card -->
+                        <div class="contact-card">
+                            <div class="contact-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div class="contact-card-content">
+                                <h4 class="contact-card-title">Phone</h4>
+                                <a href="tel:1-888-TREVOXA" class="contact-card-link">1-888-TREVOXA</a>
+                                <p class="contact-card-note">Mon-Fri 9AM-6PM EST</p>
+                            </div>
+                        </div>
+
+                        <!-- Languages Card -->
+                        <div class="contact-card">
+                            <div class="contact-card-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="contact-card-content">
+                                <h4 class="contact-card-title">Languages</h4>
+                                <p class="contact-card-text">Bilingual EN • FR</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Book Call Box -->
+                    <div class="book-call-box">
+                        <h4 class="book-call-title">Prefer to book directly?</h4>
+                        <p class="book-call-text">Schedule a 15-minute intro call at your convenience.</p>
+                        <a href="https://calendly.com/trevoxawealth" target="_blank" rel="noopener noreferrer" class="btn-book">Book Intro Call</a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Contact Form -->
+                <div class="contact-form-wrapper">
+                    <!-- Success Message (hidden by default) -->
+                    <div class="form-success" id="formSuccess">
+                        <div class="success-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="success-title">Message Sent!</h3>
+                        <p class="success-text">We'll get back to you within 1 business day.</p>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form class="contact-form" id="contactForm">
+                        <h3 class="form-title">Send us a message</h3>
+
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" id="name" name="name" required class="form-input" placeholder="John Doe">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" id="email" name="email" required class="form-input" placeholder="john@example.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="(555) 123-4567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="preferredLanguage" class="form-label">Preferred Language *</label>
+                            <select id="preferredLanguage" name="preferredLanguage" required class="form-select">
+                                <option value="EN">English</option>
+                                <option value="FR">Français</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <input type="text" id="subject" name="subject" required class="form-input" placeholder="How can we help?">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea id="message" name="message" required rows="5" class="form-textarea" placeholder="Tell us more about your needs..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <span>Send Message</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>

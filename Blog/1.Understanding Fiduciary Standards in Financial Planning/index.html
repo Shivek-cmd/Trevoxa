@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post - Trevoxa Wealth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="blog-detail.css">
+</head>
+<body>
+    <!-- ========================================
+         HERO SECTION
+         ======================================== -->
+    <section class="blog-detail-hero">
+        <div class="blog-detail-hero-container">
+
+            <span class="blog-detail-category">Financial Planning</span>
+
+            <h1 class="blog-detail-title">Understanding Fiduciary Standards in Financial Planning</h1>
+
+            <div class="blog-detail-meta">
+                <div class="blog-detail-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>January 15, 2024</span>
+                </div>
+                <div class="blog-detail-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>5 min read</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         BLOG CONTENT SECTION
+         ======================================== -->
+    <section class="blog-detail-section">
+        <div class="blog-detail-container">
+            <div class="blog-detail-image">
+                <img src="https://images.pexels.com/photos/6801648/pexels-photo-6801648.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Understanding Fiduciary Standards in Financial Planning">
+            </div>
+
+            <article class="blog-content">
+                <p>When it comes to managing your financial future, the relationship you have with your advisor matters more than you might think. One of the most important distinctions in the financial services industry is whether your advisor operates under fiduciary standards.</p>
+
+                <h2>What is a Fiduciary?</h2>
+                <p>A fiduciary is legally and ethically bound to put your interests first. This means they must:</p>
+                <ul>
+                    <li>Act in your best interest at all times</li>
+                    <li>Provide full and fair disclosure of all material facts</li>
+                    <li>Avoid conflicts of interest</li>
+                    <li>Disclose any unavoidable conflicts</li>
+                </ul>
+
+                <h2>Why It Matters</h2>
+                <p>Not all financial professionals are fiduciaries. Some operate under a "suitability" standard, which only requires recommendations to be suitable for you—not necessarily in your best interest. This distinction can significantly impact the advice you receive and the outcomes you achieve.</p>
+
+                <h2>Key Benefits of Working with a Fiduciary</h2>
+                <p>Working with a fiduciary advisor provides several critical advantages:</p>
+                <ul>
+                    <li><strong>Transparent fees:</strong> No hidden commissions or kickbacks</li>
+                    <li><strong>Objective advice:</strong> Recommendations based on your needs, not product sales</li>
+                    <li><strong>Legal accountability:</strong> Higher standards of care and legal recourse</li>
+                    <li><strong>Peace of mind:</strong> Knowing your advisor is truly on your side</li>
+                </ul>
+
+                <h2>Questions to Ask</h2>
+                <p>Before working with any financial professional, ask these key questions:</p>
+                <ul>
+                    <li>Are you a fiduciary 100% of the time?</li>
+                    <li>How are you compensated?</li>
+                    <li>Do you receive any third-party compensation?</li>
+                    <li>Will you provide your fiduciary commitment in writing?</li>
+                </ul>
+
+                <p>At Trevoxa, we only connect you with professionals who operate under fiduciary standards. This commitment ensures that every introduction we make prioritizes your interests above all else.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ========================================
+         CTA SECTION
+         ======================================== -->
+    <section class="blog-detail-cta">
+        <div class="blog-detail-cta-container">
+            <h2 class="blog-detail-cta-title">Ready to take action?</h2>
+            <p class="blog-detail-cta-text">Complete the 2-minute intake to get matched with verified professionals.</p>
+            <button class="btn-cta" onclick="navigateTo('intake')">
+                <span>Get Started</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        function navigateTo(page) {
+            console.log('Navigating to:', page);
+
+            const routes = {
+                'intake': 'intake.html',
+                'blog': 'blog.html'
+            };
+
+            // Uncomment this to enable navigation:
+            // if (routes[page]) {
+            //     window.location.href = routes[page];
+            // }
+        }
+    </script>
+</body>
+</html>

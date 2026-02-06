@@ -1,0 +1,327 @@
+/* ========================================
+   CSS VARIABLES (ROOT)
+   ======================================== */
+:root {
+    /* Primary Brand Colors */
+    --brand-900: #091442;
+    --brand-800: #11151C;
+    
+    /* Accent Colors */
+    --accent-600: #19BED2;
+    --accent-700: #158FA0;
+    --accent-500: #1ECBE0;
+    --accent-400: #5DD5E8;
+    
+    /* Background Colors */
+    --surface: #FFFFFF;
+    --bg-100: #F5F7FA;
+    --bg-200: #EEF2F6;
+    
+    /* Text Colors */
+    --text-900: #11151C;
+    --text-600: #3B3F40;
+    --text-500: #64748B;
+    --text-dark-primary: #CBD5E1;
+    --text-dark-secondary: #94A3B8;
+    
+    /* Border Colors */
+    --border-light: #E2E8F0;
+    --border-dark: rgba(255, 255, 255, 0.1);
+    --border-dark-20: rgba(255, 255, 255, 0.2);
+    --border-dark-30: rgba(255, 255, 255, 0.3);
+    --border-dark-40: rgba(255, 255, 255, 0.4);
+    
+    /* Font Family */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    
+    /* Font Sizes */
+    --text-h1: 48px;
+    --text-h1-mobile: 32px;
+    --text-h2: 32px;
+    --text-h2-mobile: 24px;
+    --text-h3: 20px;
+    --text-body: 16px;
+    --text-body-lg: 18px;
+    --text-small: 14px;
+    --text-micro: 12px;
+    --text-btn-primary: 14px;
+    --text-btn-secondary: 14px;
+    
+    /* Line Heights */
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.6;
+    
+    /* Spacing */
+    --container-max-width: 1280px;
+    --container-narrow: 896px;
+    --container-padding: 24px;
+    --container-padding-lg: 32px;
+    --section-padding: 64px;
+    --section-padding-mobile: 48px;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    --shadow-card-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--text-body);
+    line-height: var(--leading-normal);
+    color: var(--text-900);
+    background-color: var(--surface);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ========================================
+   TRUST HERO SECTION
+   ======================================== */
+.trust-hero {
+    position: relative;
+    background: linear-gradient(to bottom right, var(--brand-900), var(--brand-800));
+    padding: 80px 0;
+    color: var(--surface);
+}
+
+.trust-hero-container {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+    text-align: center;
+}
+
+@media (min-width: 1024px) {
+    .trust-hero-container {
+        padding: 0 var(--container-padding-lg);
+    }
+}
+
+.trust-hero-title {
+    font-size: var(--text-h1-mobile);
+    font-weight: 600;
+    color: var(--surface);
+    margin-bottom: 16px;
+    line-height: var(--leading-tight);
+}
+
+@media (min-width: 768px) {
+    .trust-hero-title {
+        font-size: var(--text-h1);
+    }
+}
+
+.trust-hero-text {
+    font-size: var(--text-body);
+    color: var(--text-dark-primary);
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: var(--leading-relaxed);
+}
+
+/* ========================================
+   TRUST CONTENT SECTION
+   ======================================== */
+.trust-content {
+    padding: var(--section-padding) 0;
+    background-color: var(--bg-200);
+}
+
+.trust-container {
+    max-width: var(--container-narrow);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+@media (min-width: 1024px) {
+    .trust-container {
+        padding: 0 var(--container-padding-lg);
+    }
+}
+
+/* ========================================
+   ACCORDION STYLES
+   ======================================== */
+.accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.accordion-item {
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-light);
+    transition: border-color var(--transition-normal);
+}
+
+.accordion-item.active {
+    border-color: var(--accent-600);
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    background-color: transparent;
+    transition: background-color var(--transition-normal);
+}
+
+.accordion-header:hover {
+    background-color: var(--bg-100);
+}
+
+.accordion-title {
+    font-size: var(--text-body);
+    font-weight: 600;
+    color: var(--text-900);
+    padding-right: 32px;
+}
+
+.accordion-chevron {
+    flex-shrink: 0;
+    color: var(--accent-600);
+    transition: transform var(--transition-normal);
+}
+
+.accordion-item.active .accordion-chevron {
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all var(--transition-normal);
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 2000px;
+    opacity: 1;
+}
+
+.accordion-body {
+    padding: 0 32px 32px 32px;
+}
+
+.accordion-body p {
+    font-size: var(--text-small);
+    color: var(--text-600);
+    margin-bottom: 16px;
+    line-height: var(--leading-relaxed);
+}
+
+.accordion-body p:last-child {
+    margin-bottom: 0;
+}
+
+.accordion-body strong {
+    color: var(--text-900);
+}
+
+/* ========================================
+   CONTACT BOX
+   ======================================== */
+.contact-box {
+    margin-top: 64px;
+    padding: 32px;
+    background: linear-gradient(to bottom right, var(--brand-900), var(--brand-800));
+    border-radius: var(--radius-2xl);
+    text-align: center;
+}
+
+.contact-title {
+    font-size: var(--text-h3);
+    font-weight: 600;
+    color: var(--surface);
+    margin-bottom: 16px;
+}
+
+.contact-text {
+    font-size: var(--text-small);
+    color: var(--text-dark-primary);
+    margin-bottom: 24px;
+}
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-small);
+}
+
+@media (min-width: 640px) {
+    .contact-links {
+        flex-direction: row;
+        gap: 16px;
+    }
+}
+
+.contact-link {
+    color: var(--accent-600);
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.contact-link:hover {
+    color: var(--accent-700);
+}
+
+.contact-divider {
+    display: none;
+    color: var(--text-dark-secondary);
+}
+
+@media (min-width: 640px) {
+    .contact-divider {
+        display: inline;
+    }
+}

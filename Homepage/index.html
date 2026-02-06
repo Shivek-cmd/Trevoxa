@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trevoxa Wealth </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link rel="stylesheet" href="./styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           CSS VARIABLES (ROOT)
+           ======================================== */
+        :root {
+            /* Primary Brand Colors */
+            --brand-900: #091442;
+            --brand-800: #11151C;
+            
+            /* Accent Colors */
+            --accent-600: #19BED2;
+            --accent-700: #158FA0;
+            --accent-400: #5DD5E8;
+            
+            /* Background Colors */
+            --surface: #FFFFFF;
+            --bg-100: #F5F7FA;
+            --bg-200: #EEF2F6;
+            
+            /* Text Colors */
+            --text-900: #11151C;
+            --text-600: #3B3F40;
+            --text-500: #64748B;
+            --text-dark-primary: #CBD5E1;
+            --text-dark-secondary: #94A3B8;
+            
+            /* Border Colors */
+            --border-light: #E2E8F0;
+            
+            /* Font Family */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            
+            /* Spacing */
+            --header-height: 64px;
+            --container-max-width: 1280px;
+            --container-padding: 24px;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ========================================
+           RESET & BASE STYLES
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ========================================
+           HEADER STYLES
+           ======================================== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--header-height);
+        }
+
+        /* ========================================
+           LOGO STYLES
+           ======================================== */
+        .logo-button {
+            display: flex;
+            align-items: center;
+            padding: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        .logo-image {
+           height: 32px;
+        max-width: 180px;     
+        width: auto;
+        object-fit: contain;  
+        }
+
+        @media (min-width: 768px) {
+            .logo-image {
+                height: 40px;
+            }
+        }
+
+        /* ========================================
+           DESKTOP NAVIGATION
+           ======================================== */
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .desktop-nav {
+                display: flex;
+            }
+        }
+      
+
+        /* ========================================
+           NAVIGATION LINKS
+           ======================================== */
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 15px;
+            line-height: 1;
+            font-weight: 500;
+            color: var(--text-600);
+            transition: color var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-600);
+        }
+
+        .chevron-icon {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+        }
+      
+ /* ========================================
+   LANGUAGE TOGGLE (DESKTOP)
+   ======================================== */
+.lang-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 32px;
+    width: 72px;
+    border-radius: 999px;
+    background-color: var(--bg-100);
+    border: 1px solid var(--border-light);
+    padding: 2px;
+}
+
+.lang-option {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-500);
+    z-index: 2;
+    transition: color var(--transition-fast);
+}
+
+.lang-option.active {
+    color: var(--surface);
+}
+
+.lang-indicator {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    height: calc(100% - 4px);
+    background-color: var(--accent-600);
+    border-radius: 999px;
+    transition: transform var(--transition-normal);
+    z-index: 1;
+}
+
+/* When FR is active */
+.lang-toggle[data-lang="fr"] .lang-indicator {
+    transform: translateX(100%);
+}
+/* ========================================
+   LANGUAGE TOGGLE (MOBILE)
+   ======================================== */
+.mobile-lang-toggle {
+    position: relative;
+    display: flex;
+    height: 40px;
+    margin: 12px 16px;
+    border-radius: 999px;
+    background-color: var(--bg-100);
+    border: 1px solid var(--border-light);
+    padding: 2px;
+}
+
+.mobile-lang-toggle .lang-option {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-600);
+    z-index: 2;
+}
+
+.mobile-lang-toggle .lang-option.active {
+    color: var(--surface);
+}
+
+.mobile-lang-toggle .lang-indicator {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    height: calc(100% - 4px);
+    background-color: var(--accent-600);
+    border-radius: 999px;
+    transition: transform var(--transition-normal);
+    z-index: 1;
+}
+
+.mobile-lang-toggle[data-lang="fr"] .lang-indicator {
+    transform: translateX(100%);
+}
+
+
+
+        /* ========================================
+           DROPDOWN STYLES
+           ======================================== */
+        .nav-dropdown {
+            position: relative;
+        }
+
+          .nav-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .nav-dropdown:hover .chevron-icon {
+            transform: rotate(180deg);
+        }
+      .nav-dropdown::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: transparent;
+}
+
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+             top: calc(100% + 10px);
+            left: 0;
+            padding-top: 8px;
+        }
+
+        .dropdown-menu > div,
+        .dropdown-menu {
+            background-color: var(--surface);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            padding: 8px 0;
+            min-width: 280px;
+        }
+
+        .dropdown-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 16px;
+            transition: background-color var(--transition-fast);
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--bg-100);
+        }
+
+        .dropdown-item-title {
+            font-size: 14px;
+            line-height: 1;
+            font-weight: 400;
+            color: var(--text-900);
+            margin-bottom: 2px;
+        }
+
+        .dropdown-item-desc {
+            font-size: 12px;
+            line-height: 1.5;
+            font-weight: 400;
+            color: var(--text-500);
+        }
+
+        /* ========================================
+           CTA BUTTON STYLES
+           ======================================== */
+           /* ========================================
+   NAV UTILITY AREA
+   ======================================== */
+.nav-utility {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: 8px;
+}
+
+        .cta-button {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: var(--accent-600);
+            color: var(--surface);
+            font-size: 14px;
+            line-height: 1;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-700);
+        }
+
+        /* ========================================
+           MOBILE MENU TOGGLE
+           ======================================== */
+        .mobile-menu-toggle {
+            display: flex;
+            padding: 8px;
+            color: var(--text-600);
+            position: relative;
+            z-index: 50;
+            transition: color var(--transition-fast);
+        }
+
+        .mobile-menu-toggle:hover {
+            color: var(--accent-600);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-toggle {
+                display: none;
+            }
+        }
+
+        .menu-icon,
+        .close-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* ========================================
+           MOBILE MENU STYLES
+           ======================================== */
+        .mobile-menu {
+            padding: 16px 0;
+            border-top: 1px solid var(--border-light);
+            background-color: var(--surface);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu {
+                display: none !important;
+            }
+        }
+
+        .mobile-menu-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-section {
+            padding: 8px 0;
+        }
+
+        .mobile-section-title {
+            padding: 0 16px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--text-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .mobile-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 10px 16px;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--text-600);
+            transition: all var(--transition-fast);
+        }
+
+        .mobile-link:hover {
+            color: var(--accent-600);
+            background-color: var(--bg-100);
+        }
+
+        .mobile-cta-container {
+            padding: 16px 16px 0;
+        }
+
+        .mobile-cta-button {
+            display: block;
+            width: 100%;
+            padding: 12px 24px;
+            background-color: var(--accent-600);
+            color: var(--surface);
+            font-size: 14px;
+            line-height: 1;
+            letter-spacing: 0.4px;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+            text-align: center;
+        }
+
+        .mobile-cta-button:hover {
+            background-color: var(--accent-700);
+        }
+
+        /* ========================================
+           ANIMATIONS
+           ======================================== */
+        .dropdown-menu,
+        .mobile-menu {
+            animation: fadeIn var(--transition-fast);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo -->
+      <a href="/" class="logo-button">
+        <img src="https://storage.googleapis.com/msgsndr/YmPKQnGBJSz7SjsE7OUc/media/69844ab50708e43270c87293.webp"
+             alt="Trevoxa Wealth"
+             class="logo-image">
+      </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <!-- Services Dropdown -->
+                    <div class="nav-dropdown" id="servicesDropdown">
+                        <button class="nav-link">
+                            <span>Service Lanes</span>
+                            <svg class="chevron-icon" id="servicesChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="dropdown-menu" id="servicesMenu">
+                            <a href="/lane/insurance" class="dropdown-item">
+                                <div class="dropdown-item-title">Insurance</div>
+                                <div class="dropdown-item-desc">Life, disability, and critical illness protection</div>
+                            </a>
+                            <a href="/lane/investments-strategy" class="dropdown-item">
+                                <div class="dropdown-item-title">Investments & Strategy</div>
+                                <div class="dropdown-item-desc">Portfolio and wealth coordination</div>
+                            </a>
+                            <a href="/lane/estate-coordination" class="dropdown-item">
+                                <div class="dropdown-item-title">Estate Coordination</div>
+                                <div class="dropdown-item-desc">Wills, trusts, and powers of attorney</div>
+                            </a>
+                            <a href="/lane/automation" class="dropdown-item">
+                                <div class="dropdown-item-title">Automation</div>
+                                <div class="dropdown-item-desc">Systems and financial coordination</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- About Dropdown -->
+                    <div class="nav-dropdown" id="aboutDropdown">
+                        <button class="nav-link">
+                            <span>About</span>
+                            <svg class="chevron-icon" id="aboutChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+
+                        <div class="dropdown-menu" id="aboutMenu">
+                            <a href="/about-us" class="dropdown-item">
+                                <div class="dropdown-item-title">Our Story</div>
+                                <div class="dropdown-item-desc">Mission, values, and team</div>
+                            </a>
+                            <a href="/trust-transparency" class="dropdown-item">
+                                <div class="dropdown-item-title">Trust & Transparency</div>
+                                <div class="dropdown-item-desc">How we protect your interests</div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Direct Links -->
+                    <a href="/events" class="nav-link">Events</a>
+                    <a href="/blog" class="nav-link">Blog</a>
+                    <a href="/contact-us" class="nav-link">Contact</a>
+                   
+
+
+                    <!-- Get Started CTA -->
+                    <div class="nav-utility">
+                    <div class="lang-toggle" data-lang="en">
+                        <button class="lang-option active" data-lang="en">EN</button>
+                        <button class="lang-option" data-lang="fr">FR</button>
+                        <span class="lang-indicator"></span>
+                    </div>
+
+                    <a href="/intake" class="cta-button">Get Started</a>
+                </div>
+
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <svg class="menu-icon" id="menuIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg class="close-icon hidden" id="closeIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div class="mobile-menu hidden" id="mobileMenu">
+                <div class="mobile-menu-content">
+                   <div class="mobile-lang-toggle" data-lang="en">
+                        <button class="lang-option active" data-lang="en">English</button>
+                        <button class="lang-option" data-lang="fr">Français</button>
+                        <span class="lang-indicator"></span>
+                    </div>
+
+                    <!-- Services Section -->
+                    <div class="mobile-section">
+                        <p class="mobile-section-title">SERVICES</p>
+                        <a href="/lane/insurance" class="mobile-link">Insurance</a>
+                        <a href="/lane/investments-strategy" class="mobile-link">Investments & Strategy</a>
+                        <a href="/lane/estate-coordination" class="mobile-link">Estate Coordination</a>
+                        <a href="/lane/automation" class="mobile-link">Automation</a>
+                    </div>
+
+                    <!-- About Section -->
+                    <div class="mobile-section">
+                        <p class="mobile-section-title">ABOUT</p>
+                        <a href="/about-us" class="mobile-link">Our Story</a>
+                        <a href="/trust-transparency" class="mobile-link">Trust & Transparency</a>
+                    </div>
+
+                    <!-- Direct Links -->
+                    <a href="/events" class="mobile-link">Events</a>
+                    <a href="/blog" class="mobile-link">Blog</a>
+                    <a href="/contact-us" class="mobile-link">Contact</a>
+
+                    <!-- Mobile CTA -->
+                    <div class="mobile-cta-container">
+                        <a href="/intake" class="mobile-cta-button">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        // ========================================
+        // MOBILE MENU TOGGLE FUNCTIONALITY
+        // ========================================
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        let mobileMenuOpen = false;
+
+        mobileMenuToggle.addEventListener('click', function() {
+            mobileMenuOpen = !mobileMenuOpen;
+
+            if (mobileMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // ========================================
+        // DESKTOP DROPDOWN FUNCTIONALITY
+        // ========================================
+        const servicesDropdown = document.getElementById('servicesDropdown');
+        const servicesMenu = document.getElementById('servicesMenu');
+        const servicesChevron = document.getElementById('servicesChevron');
+
+        const aboutDropdown = document.getElementById('aboutDropdown');
+        const aboutMenu = document.getElementById('aboutMenu');
+        const aboutChevron = document.getElementById('aboutChevron');
+
+        // Services dropdown hover
+        servicesDropdown.addEventListener('mouseenter', function() {
+            servicesMenu.style.display = 'block';
+            servicesChevron.style.transform = 'rotate(180deg)';
+        });
+
+        servicesDropdown.addEventListener('mouseleave', function() {
+            servicesMenu.style.display = 'none';
+            servicesChevron.style.transform = 'rotate(0deg)';
+        });
+
+        // About dropdown hover
+        aboutDropdown.addEventListener('mouseenter', function() {
+            aboutMenu.style.display = 'block';
+            aboutChevron.style.transform = 'rotate(180deg)';
+        });
+
+        aboutDropdown.addEventListener('mouseleave', function() {
+            aboutMenu.style.display = 'none';
+            aboutChevron.style.transform = 'rotate(0deg)';
+        });
+
+        // ========================================
+        // CLOSE MOBILE MENU ON WINDOW RESIZE
+        // ========================================
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 768 && mobileMenuOpen) {
+                mobileMenuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        });
+
+        // ========================================
+        // CLOSE DROPDOWNS ON OUTSIDE CLICK
+        // ========================================
+        document.addEventListener('click', function(event) {
+            const isServicesDropdown = servicesDropdown.contains(event.target);
+            const isAboutDropdown = aboutDropdown.contains(event.target);
+
+            if (!isServicesDropdown) {
+                servicesMenu.style.display = 'none';
+                servicesChevron.style.transform = 'rotate(0deg)';
+            }
+
+            if (!isAboutDropdown) {
+                aboutMenu.style.display = 'none';
+                aboutChevron.style.transform = 'rotate(0deg)';
+            }
+        });
+
+        // ========================================
+        // LANGUAGE SWITCHER FUNCTIONALITY
+        document.querySelectorAll('.lang-toggle, .mobile-lang-toggle').forEach(toggle => {
+            const buttons = toggle.querySelectorAll('.lang-option');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.dataset.lang;
+
+                    // Update toggle state
+                    toggle.dataset.lang = lang;
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Route-based language switch
+                    if (lang === 'fr') {
+                        window.location.href = '/fr';
+                    } else {
+                        window.location.href = '/';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+<!-- ========================================
+         HERO SECTION
+         ======================================== -->
+    <section class="hero">
+        <!-- Accent glow -->
+        <div class="hero-glow"></div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <!-- Service line -->
+                <div class="hero-service-line">
+                    <div class="service-pills">
+                        <span>Insurance</span>
+                        <span class="dot dot-1">•</span>
+                        <span>Investments</span>
+                        <span class="dot dot-2">•</span>
+                        <span>Estate</span>
+                        <span class="dot dot-3">•</span>
+                        <span>Automation</span>
+                    </div>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="hero-headline">
+                    Fiduciary-first introductions<br>to verified professionals
+                </h1>
+
+                <!-- Supporting copy -->
+                <p class="hero-subtext">
+                    One intake. Clear next steps. Coordinated follow-through — without the noise.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="hero-cta-group">
+                   <a href="/intake" class="btn-primary">
+                        <span>Start the 2-minute intake</span>
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+
+                   <a href="/contact-us" class="btn-secondary-dark">
+                        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>Book intro call</span>
+                    </a>
+                </div>
+
+                <!-- Trust row -->
+                <div class="hero-trust-row">
+                    <span>Bilingual EN • FR</span>
+                    <span class="trust-dot">•</span>
+                    <span>Transparent process</span>
+                    <span class="trust-dot">•</span>
+                    <span>No hype</span>
+                    <span class="trust-dot">•</span>
+                    <span>2-minute intake</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom divider -->
+        <div class="hero-divider"></div>
+    </section>
+
+    <!-- ========================================
+         VALUE STRIP SECTION
+         ======================================== -->
+    <section class="value-strip">
+        <div class="container">
+            <h2 class="section-title">Why Trevoxa exists</h2>
+
+            <div class="value-grid">
+                <!-- Value 1: Verified professionals -->
+                <div class="value-card">
+                    <div class="value-card-inner">
+                        <div class="value-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="value-title">Verified professionals</h3>
+                        <p class="value-description">Every introduction is to a credentialed, vetted professional who operates under fiduciary standards.</p>
+                    </div>
+                </div>
+
+                <!-- Value 2: Qualified-intent routing -->
+                <div class="value-card">
+                    <div class="value-card-inner">
+                        <div class="value-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                        </div>
+                        <h3 class="value-title">Qualified-intent routing</h3>
+                        <p class="value-description">No cold calls. No spam. Only meaningful connections based on your actual needs and readiness.</p>
+                    </div>
+                </div>
+
+                <!-- Value 3: Coordinated execution -->
+                <div class="value-card">
+                    <div class="value-card-inner">
+                        <div class="value-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                        </div>
+                        <h3 class="value-title">Coordinated execution</h3>
+                        <p class="value-description">We help professionals work together on your behalf—so nothing falls through the cracks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         HOW IT WORKS SECTION
+         ======================================== -->
+    <section class="how-it-works">
+        <div class="how-it-works-container">
+            <div class="how-it-works-header">
+                <h2 class="section-title">How it works</h2>
+                <p class="section-subtitle">Simple, transparent, and built for people who want action—not noise.</p>
+            </div>
+
+            <div class="timeline-wrapper">
+                <!-- Timeline vertical line -->
+                <div class="timeline-line"></div>
+
+                <!-- Step 1 -->
+                <div class="timeline-step">
+                    <div class="timeline-icon-wrapper">
+                        <div class="timeline-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                <path d="m9 14 2 2 4-4"></path>
+                            </svg>
+                            <div class="timeline-badge">01</div>
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Complete the 2-minute intake</h3>
+                        <p class="timeline-description">Tell us where you are and what you need. No pressure, no sales pitch.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-step">
+                    <div class="timeline-icon-wrapper">
+                        <div class="timeline-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <polyline points="16 11 18 13 22 9"></polyline>
+                            </svg>
+                            <div class="timeline-badge">02</div>
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Get matched with verified professionals</h3>
+                        <p class="timeline-description">We route you to credentialed experts who align with your situation and intent.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-step timeline-step-last">
+                    <div class="timeline-icon-wrapper">
+                        <div class="timeline-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <div class="timeline-badge">03</div>
+                        </div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Coordinated follow-through</h3>
+                        <p class="timeline-description">Professionals work together on your behalf. You stay informed at every step.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         LANES SECTION
+         ======================================== -->
+    <section class="lanes-section">
+        <div class="container">
+            <h2 class="section-title">Choose your lane</h2>
+            <p class="section-subtitle">Select the area that matches your current priority.</p>
+
+            <div class="lanes-grid">
+                <!-- Lane 1: Insurance -->
+                <a href="/lane/insurance" class="lane-card">
+                    <div class="lane-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="lane-title">Insurance</h3>
+                    <p class="lane-description">Life, disability, critical illness. Built for families and business owners who need certainty.</p>
+                    <div class="lane-link">
+                        <span>Learn more</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Lane 2: Investments & Strategy -->
+                <a href="/lane/strategy" class="lane-card">
+                    <div class="lane-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="lane-title">Investments & Strategy</h3>
+                    <p class="lane-description">Portfolio construction, tax efficiency, and long-term wealth coordination.</p>
+                    <div class="lane-link">
+                        <span>Learn more</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Lane 3: Estate Coordination -->
+                <a href="/lane/estate-coordination" class="lane-card">
+                    <div class="lane-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="lane-title">Estate Coordination</h3>
+                    <p class="lane-description">Wills, trusts, powers of attorney. Ensuring your plan is complete and actionable.</p>
+                    <div class="lane-link">
+                        <span>Learn more</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Lane 4: Automation -->
+                <a href="/lane/automation" class="lane-card">
+                    <div class="lane-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="lane-title">Automation</h3>
+                    <p class="lane-description">Systems that keep your financial life organized, coordinated, and stress-free.</p>
+                    <div class="lane-link">
+                        <span>Learn more</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         WHO IT'S FOR SECTION
+         ======================================== -->
+    <section class="who-its-for">
+        <div class="container">
+            <h2 class="section-title">Who it's for</h2>
+            <p class="section-subtitle">Built for people who value execution over noise.</p>
+
+            <div class="audience-grid">
+                <!-- Audience 1: Business Owners -->
+                <div class="audience-card-wrapper">
+                    <div class="audience-card">
+                        <div class="audience-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                        <h3 class="audience-title">Business Owners</h3>
+                        <p class="audience-description">Coordinating insurance, succession planning, and wealth strategy across business and personal finances.</p>
+                    </div>
+                </div>
+
+                <!-- Audience 2: Growing Families -->
+                <div class="audience-card-wrapper">
+                    <div class="audience-card">
+                        <div class="audience-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <h3 class="audience-title">Growing Families</h3>
+                        <p class="audience-description">Life insurance, estate planning, and investment coordination for parents focused on protecting what matters.</p>
+                    </div>
+                </div>
+
+                <!-- Audience 3: High-Net-Worth Individuals -->
+                <div class="audience-card-wrapper">
+                    <div class="audience-card">
+                        <div class="audience-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                <polyline points="16 7 22 7 22 13"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="audience-title">High-Net-Worth Individuals</h3>
+                        <p class="audience-description">Multi-professional coordination for complex estates, tax optimization, and legacy planning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FIDUCIARY EXPLAINER SECTION
+         ======================================== -->
+    <section class="fiduciary-section">
+        <div class="container">
+            <div class="fiduciary-header">
+                <h2 class="section-title-light">What "fiduciary-first" actually means</h2>
+                <p class="section-subtitle-light">This is how financial coordination should work</p>
+            </div>
+
+            <div class="fiduciary-grid">
+                <!-- Principle 1: Your interests first -->
+                <div class="fiduciary-card">
+                    <div class="fiduciary-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="fiduciary-title">Your interests first</h3>
+                    <p class="fiduciary-description">Professionals legally bound to prioritize you—not commissions or sales targets.</p>
+                </div>
+
+                <!-- Principle 2: Zero hidden fees -->
+                <div class="fiduciary-card">
+                    <div class="fiduciary-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="fiduciary-title">Zero hidden fees</h3>
+                    <p class="fiduciary-description">No kickbacks, referral fees, or hidden compensation from our network.</p>
+                </div>
+
+                <!-- Principle 3: Execution over hype -->
+                <div class="fiduciary-card">
+                    <div class="fiduciary-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="3" x2="12" y2="21"></line>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="17" y1="16" x2="7" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3 class="fiduciary-title">Execution over hype</h3>
+                    <p class="fiduciary-description">Straight answers and action plans. No sales pitches, just results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         TRUST CENTER SECTION
+         ======================================== -->
+    <section class="trust-center">
+        <div class="container">
+            <div class="trust-header">
+                <h2 class="section-title">Trust Center</h2>
+                <p class="section-subtitle">Transparency isn't optional. It's how we operate.</p>
+            </div>
+
+            <div class="trust-grid">
+                <!-- Trust 1: How we get paid -->
+                <div class="trust-card">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="trust-title">How we get paid</h3>
+                    <p class="trust-description">Transparent fee structure. No hidden commissions. No kickbacks from referrals. We work for you, not the vendors.</p>
+                </div>
+
+                <!-- Trust 2: Privacy & consent -->
+                <div class="trust-card">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="trust-title">Privacy & consent</h3>
+                    <p class="trust-description">Your data is never sold. Every introduction requires your explicit approval. You control who contacts you.</p>
+                </div>
+
+                <!-- Trust 3: Not a directory -->
+                <div class="trust-card">
+                    <div class="trust-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </div>
+                    <h3 class="trust-title">Not a directory</h3>
+                    <p class="trust-description">We're not a lead-generation machine. We're a coordination platform built for qualified intent and meaningful outcomes.</p>
+                </div>
+            </div>
+
+            <div class="trust-link-container">
+               <a href="/trust-transparency" class="trust-link">
+                    Read our complete trust & privacy policies
+               </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         COMMUNITY CLINICS SECTION
+         ======================================== -->
+    <section class="community-clinics">
+        <div class="container">
+            <h2 class="section-title-light">Community & Clinics</h2>
+            <p class="section-subtitle-light">Free educational sessions, Q&A clinics, and workshops—hosted by the professionals in our network.</p>
+
+            <div class="clinics-cta-group">
+                <a href="/events" class="btn-primary">
+                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <span>See Upcoming Clinics</span>
+                </a>
+
+                <a href="/contact-us" class="btn-secondary-dark">
+                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span>Get Reminded</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FAQ SECTION
+         ======================================== -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently asked questions</h2>
+            <p class="section-subtitle">Clear answers to common questions.</p>
+
+            <div class="faq-list">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(0)">
+                        <span>Is this a free service?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The intake and routing process is free. Some professionals may charge for their services, but you'll know upfront before any engagement.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(1)">
+                        <span>How do you make money if you don't take referral fees?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We charge a transparent coordination fee for complex multi-professional engagements. We never take hidden commissions or kickbacks.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(2)">
+                        <span>Can I choose which professional I work with?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely. We provide introductions, not assignments. You always have final say on who you engage with.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(3)">
+                        <span>What if I'm not sure which lane I need?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>That's common. Complete the intake, and we'll help you identify the right starting point based on your situation.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(4)">
+                        <span>Do you work with people outside Canada?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Currently, our network focuses on Canadian professionals serving Canadian residents. International expansion is planned.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(5)">
+                        <span>What makes this different from other referral services?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Fiduciary standards. No hidden fees. Coordinated execution. Most referral platforms are lead-gen machines. We're a coordination layer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FINAL CTA SECTION
+         ======================================== -->
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="section-title-light">Ready to get started?</h2>
+            <p class="section-subtitle-light">Two minutes. That's all it takes to start the process.</p>
+
+            <div class="final-cta-group">
+                <a href="/intake" class="btn-primary">
+                    <span>Get Started</span>
+                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </a>
+
+                <a href="/contact-us" class="btn-secondary-dark">
+                    <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>Book Intro Call</span>
+                </a>
+            </div>
+
+            <div class="final-trust-row">
+                <span>Bilingual EN • FR</span>
+                <span class="trust-dot-accent">•</span>
+                <span>No obligation</span>
+                <span class="trust-dot-accent">•</span>
+                <span>No sales pressure</span>
+            </div>
+        </div>
+    </section>

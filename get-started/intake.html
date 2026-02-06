@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2-Minute Intake - Trevoxa Wealth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="intake.css">
+</head>
+<body>
+    <!-- ========================================
+         SUCCESS PAGE (Hidden by default)
+         ======================================== -->
+    <div class="success-page" id="successPage">
+        <div class="success-container">
+            <div class="success-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+            </div>
+
+            <h1 class="success-title">Thank you for your submission</h1>
+            <p class="success-text">We've received your intake form and are reviewing your information. You'll hear from us within 1-2 business days with your personalized next steps.</p>
+
+            <div class="success-card">
+                <h3 class="success-card-title">What happens next:</h3>
+                <ul class="success-steps">
+                    <li class="success-step">
+                        <span class="step-badge">1</span>
+                        <span class="step-text">We'll review your intake and match you with verified professionals</span>
+                    </li>
+                    <li class="success-step">
+                        <span class="step-badge">2</span>
+                        <span class="step-text">You'll receive personalized recommendations via email</span>
+                    </li>
+                    <li class="success-step">
+                        <span class="step-badge">3</span>
+                        <span class="step-text">You decide who to connect with—no pressure, no obligation</span>
+                    </li>
+                </ul>
+            </div>
+
+            <button class="btn-home" onclick="navigateTo('home')">Return to Home</button>
+        </div>
+    </div>
+
+    <!-- ========================================
+         INTAKE FORM PAGE
+         ======================================== -->
+    <div class="intake-page" id="intakePage">
+        <div class="intake-container">
+            <!-- Header -->
+            <div class="intake-header">
+                <h1 class="intake-title">2-Minute Intake</h1>
+                <p class="intake-subtitle">Help us understand your needs so we can connect you with the right professionals.</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-wrapper">
+                <div class="progress-info">
+                    <span class="progress-step">Step <span id="currentStep">1</span> of 4</span>
+                    <span class="progress-percent"><span id="progressPercent">25</span>% Complete</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 25%"></div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form class="intake-form" id="intakeForm">
+                <!-- Step 1: Contact Information -->
+                <div class="form-step active" id="step1">
+                    <h2 class="step-title">Contact Information</h2>
+
+                    <div class="form-group">
+                        <label for="fullName" class="form-label">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required class="form-input" placeholder="John Smith">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" name="email" required class="form-input" placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required class="form-input" placeholder="(555) 123-4567">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredLanguage" class="form-label">Preferred Language *</label>
+                        <select id="preferredLanguage" name="preferredLanguage" class="form-select">
+                            <option value="en">English</option>
+                            <option value="fr">Français</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Primary Interest -->
+                <div class="form-step" id="step2">
+                    <h2 class="step-title">Your Primary Interest</h2>
+
+                    <div class="form-group">
+                        <label for="primaryInterest" class="form-label">Which area best describes your current priority? *</label>
+                        <select id="primaryInterest" name="primaryInterest" required class="form-select">
+                            <option value="">Select an option</option>
+                            <option value="insurance">Insurance (Life, Disability, Critical Illness)</option>
+                            <option value="investments">Investments & Wealth Strategy</option>
+                            <option value="estate">Estate Planning & Coordination</option>
+                            <option value="automation">Financial Automation & Systems</option>
+                            <option value="multiple">Multiple areas / Not sure yet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="situation" class="form-label">Tell us about your situation *</label>
+                        <textarea id="situation" name="situation" required rows="5" class="form-textarea" placeholder="Example: I'm a business owner looking to protect my family and plan for succession..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 3: Timeline & Coverage -->
+                <div class="form-step" id="step3">
+                    <h2 class="step-title">Timeline & Coverage</h2>
+
+                    <div class="form-group">
+                        <label for="timeline" class="form-label">What's your timeline? *</label>
+                        <select id="timeline" name="timeline" required class="form-select">
+                            <option value="">Select a timeline</option>
+                            <option value="immediate">Immediate (within 2 weeks)</option>
+                            <option value="soon">Soon (1-2 months)</option>
+                            <option value="exploring">Exploring (3-6 months)</option>
+                            <option value="planning">Planning ahead (6+ months)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currentCoverage" class="form-label">Do you currently have any coverage or advisors in place?</label>
+                        <textarea id="currentCoverage" name="currentCoverage" rows="4" class="form-textarea" placeholder="Example: I have basic life insurance through work but no personal advisor..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 4: Consent & Confirmation -->
+                <div class="form-step" id="step4">
+                    <h2 class="step-title">Consent & Confirmation</h2>
+
+                    <div class="info-box">
+                        <h3 class="info-box-title">What happens next:</h3>
+                        <ul class="info-list">
+                            <li>We'll review your information within 1-2 business days</li>
+                            <li>You'll receive personalized professional recommendations</li>
+                            <li>You choose who to connect with—no pressure</li>
+                            <li>All introductions are to fiduciary-standard professionals</li>
+                        </ul>
+                    </div>
+
+                    <div class="consent-box">
+                        <label class="consent-label">
+                            <input type="checkbox" id="consent" name="consent" required class="consent-checkbox">
+                            <span class="consent-text">
+                                I consent to Trevoxa reviewing my information and connecting me with verified professionals. I understand my data will not be sold and I can withdraw consent at any time. I have read the <a href="trust.html" class="consent-link">Privacy Policy</a>.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Form Navigation -->
+                <div class="form-nav">
+                    <button type="button" class="btn-back" id="btnBack" onclick="goBack()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <span>Back</span>
+                    </button>
+
+                    <button type="button" class="btn-next" id="btnNext" onclick="goNext()">
+                        <span>Continue</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+
+                    <button type="submit" class="btn-submit" id="btnSubmit">Submit Intake</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        // Update progress bar and step display
+        function updateProgress() {
+            const percent = Math.round((currentStep / totalSteps) * 100);
+            document.getElementById('currentStep').textContent = currentStep;
+            document.getElementById('progressPercent').textContent = percent;
+            document.getElementById('progressFill').style.width = percent + '%';
+
+            // Show/hide back button
+            document.getElementById('btnBack').style.display = currentStep > 1 ? 'flex' : 'none';
+
+            // Show/hide next and submit buttons
+            if (currentStep < totalSteps) {
+                document.getElementById('btnNext').style.display = 'flex';
+                document.getElementById('btnSubmit').style.display = 'none';
+            } else {
+                document.getElementById('btnNext').style.display = 'none';
+                document.getElementById('btnSubmit').style.display = 'block';
+            }
+
+            // Show/hide form steps
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepEl = document.getElementById('step' + i);
+                if (i === currentStep) {
+                    stepEl.classList.add('active');
+                } else {
+                    stepEl.classList.remove('active');
+                }
+            }
+        }
+
+        function goNext() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateProgress();
+            }
+        }
+
+        function goBack() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateProgress();
+            }
+        }
+
+        // Form submission
+        document.getElementById('intakeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                preferredLanguage: document.getElementById('preferredLanguage').value,
+                primaryInterest: document.getElementById('primaryInterest').value,
+                situation: document.getElementById('situation').value,
+                timeline: document.getElementById('timeline').value,
+                currentCoverage: document.getElementById('currentCoverage').value,
+                consent: document.getElementById('consent').checked
+            };
+
+            console.log('Form submitted:', formData);
+
+            // Show success page
+            document.getElementById('intakePage').style.display = 'none';
+            document.getElementById('successPage').style.display = 'flex';
+        });
+
+        // Navigation function
+        function navigateTo(page) {
+            console.log('Navigating to:', page);
+
+            const routes = {
+                'home': 'index.html',
+                'trust': 'trust.html'
+            };
+
+            // Uncomment this to enable navigation:
+            // if (routes[page]) {
+            //     window.location.href = routes[page];
+            // }
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
